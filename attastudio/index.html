@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>아따스튜디오 내려받기</title>
-<meta name="description" content="내 목소리로 글을 읽고 노래하는 안드로이드 앱, 아따스튜디오의 기능과 설치 방법이에요.">
+<meta name="description" content="내 목소리로 글을 읽고 노래하는 앱, 아따스튜디오의 기능과 안드로이드·아이폰 설치 방법이에요.">
 <meta name="theme-color" content="#0A0E1A">
 <meta property="og:title" content="아따스튜디오">
-<meta property="og:description" content="내 목소리로 글을 읽고 노래하는 안드로이드 앱이에요.">
+<meta property="og:description" content="내 목소리로 글을 읽고 노래하는 앱이에요.">
 <meta property="og:image" content="https://studio.ujinet.com/attastudio/logo.png">
 <link rel="icon" href="logo.png">
 <script>document.documentElement.className="js"</script>
@@ -15,7 +15,7 @@
 :root{color-scheme:dark;--bg:#0A0E1A;--card:#161B2E;--line:#2A324D;--ink:#F4F6FA;--sub:#A9B2C8;--cyan:#22D3EE;--btn:linear-gradient(100deg,#7C3AED,#0891B2)}
 *{box-sizing:border-box;min-width:0;margin:0}
 html{scroll-padding-top:80px}.js .v:not(.on){display:none}
-.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+[hidden]{display:none!important}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 body{background:var(--bg);color:var(--ink);font:17px/1.6 Pretendard,"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;word-break:keep-all;overflow-x:clip}
 a{color:inherit}img{display:block;max-width:100%}
 :focus-visible{outline:3px solid var(--cyan);outline-offset:3px}
@@ -31,7 +31,9 @@ nav{display:flex;gap:4px}nav a{padding:10px 12px;color:var(--sub);text-decoratio
 h1{font-size:clamp(36px,5.4vw,58px);line-height:1.18;letter-spacing:-.03em;font-weight:800}
 .hero p{color:var(--sub);font-size:19px;margin:20px 0 30px;max-width:26em}
 .hero .small{font-size:15px;margin:14px 0 0}
-#ios{color:#FFC46B}
+.alt{background:none;border:2px solid var(--line)}.hero .alt{margin-left:10px}
+.which{display:grid;grid-template-columns:1fr 1fr;max-width:760px;margin-bottom:30px;padding:5px;border:1px solid var(--line);border-radius:18px;background:var(--card)}.which a{display:grid;place-items:center;min-height:50px;border-radius:14px;color:var(--sub);font-weight:700;text-decoration:none}.which a[aria-current]{background:#2A324D;color:var(--ink)}
+.ask+.ask,.note{margin-top:14px}.note{max-width:760px;color:var(--sub)}
 section{padding-block:72px}
 h2{font-size:clamp(27px,3.6vw,38px);line-height:1.25;letter-spacing:-.02em;margin-bottom:30px}
 h3{font-size:21px;line-height:1.35;letter-spacing:-.01em}
@@ -72,7 +74,7 @@ footer{border-top:1px solid var(--line);padding:26px 20px;text-align:center;colo
  html{scroll-padding-top:126px}header .in{flex-wrap:wrap;gap:0;padding-top:8px}
  nav{order:3;width:calc(100% + 40px);margin:6px -20px 0;gap:0}nav a{flex:auto;text-align:center;padding:11px 2px;white-space:nowrap}
  .hero,.f,.start,.safe{grid-template-columns:1fr}.hero{padding-block:36px 48px;gap:44px}.f{gap:28px}.start{gap:32px}.safe{gap:24px}section{padding-block:36px 56px}
- .hero .btn,.get{width:100%}.menu{grid-template-columns:1fr 1fr;gap:12px}.menu a{padding:16px}.menu b{font-size:18px}.ic{width:54px;height:54px}
+ .hero .btn,.get{width:100%}.hero .alt{margin:12px 0 0}.menu{grid-template-columns:1fr 1fr;gap:12px}.menu a{padding:16px}.menu b{font-size:18px}.ic{width:54px;height:54px}
 }
 @media print{.js .v:not(.on){display:block}}
 </style>
@@ -89,11 +91,11 @@ footer{border-top:1px solid var(--line);padding:26px 20px;text-align:center;colo
  <div>
   <h1>글을 쓰면<br>내 목소리로 읽어요</h1>
   <p>짧은 글을 몇 개 따라 읽어 목소리를 등록해 두세요. 그다음부터는 쓴 글을 내 목소리로 들려줘요.</p>
-  <a class="btn" href="AttaStudio.apk" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></svg>앱 내려받기</a>
+  <a class="btn" id="get" href="AttaStudio.apk" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></svg>앱 내려받기</a>
+  <a class="btn alt" id="toip" href="#iphone">아이폰에서 쓰기</a>
   <p class="small" id="ver">안드로이드 8.0 이상</p>
-  <p class="small">구글 플레이에는 아직 없어요. 이 페이지에서 받아 <a href="#install">직접 설치</a>해요.</p>
-  <p class="small" id="ios" hidden>아이폰용은 아직 시험 중이에요. 지금은 안드로이드 휴대폰에서 써 주세요.</p>
- </div>
+  <p class="small" id="play">구글 플레이에는 아직 없어요. 이 페이지에서 받아 <a href="#install">직접 설치</a>해요.</p>
+  </div>
  <img class="shot" src="app-read.webp" width="640" height="1280" alt="글 읽어 주기 화면. 목소리를 고르고 글을 쓴 뒤 읽어 주기를 누른다.">
 </div>
 
@@ -187,6 +189,7 @@ footer{border-top:1px solid var(--line);padding:26px 20px;text-align:center;colo
 
 <section class="v" id="install"><div class="in">
  <h2>설치 방법</h2>
+ <div class="which"><a href="#install" aria-current="page">갤럭시·안드로이드</a><a href="#iphone">아이폰</a></div>
  <p class="lead">구글 플레이에 없는 앱이라 휴대폰이 몇 번 더 물어봐요. 차례대로 따라 하면 돼요. 휴대폰 종류에 따라 글자가 조금 다를 수 있어요.</p>
  <a class="btn get" href="AttaStudio.apk" download>앱 내려받기</a>
  <ol class="steps">
@@ -201,9 +204,25 @@ footer{border-top:1px solid var(--line);padding:26px 20px;text-align:center;colo
  <div class="pager"><a href="#do"><small>이전</small>기능</a><a class="nx" href="#start"><small>다음</small>처음 쓰기</a></div>
 </div></section>
 
+<section class="v" id="iphone" data-m="install"><div class="in">
+ <h2>아이폰에서 쓰기</h2>
+ <div class="which"><a href="#install">갤럭시·안드로이드</a><a href="#iphone" aria-current="page">아이폰</a></div>
+ <p class="lead">아이폰은 받을 파일이 없어요. 사파리로 열어 홈 화면에 추가하면 앱처럼 쓸 수 있어요.</p>
+ <a class="btn get" id="open" href="https://app.ujinet.com/iphone">아이폰에서 열기</a>
+ <ol class="steps">
+<li><h3>사파리로 열어요</h3><p>아이폰에서 위의 <b>[아이폰에서 열기]</b>를 눌러요. 카카오톡이나 다른 앱 안에서 열렸다면 사파리 주소창에 <b>app.ujinet.com/iphone</b>을 적어요.</p></li>
+<li><h3>공유 단추를 눌러요</h3><p>네모에서 화살표가 위로 나가는 그림이에요. 안 보이면 <b>점 세 개</b>를 먼저 눌러요.</p></li>
+<li><h3>[홈 화면에 추가]를 눌러요</h3><p>안 보이면 목록을 아래로 내려요. <b>웹 앱으로 열기</b>가 나오면 켜 두고 <b>[추가]</b>를 눌러요.</p></li>
+<li><h3>홈 화면에서 열고 로그인해요</h3><p>홈 화면에 생긴 <b>아따스튜디오</b>를 열고 <b>[카카오로 로그인]</b>을 눌러요. 연결 링크도, 승인을 기다릴 필요도 없어요. 만 14세부터 쓸 수 있어요.</p></li>
+<li><h3>목소리부터 녹음해요</h3><p>개인정보 안내를 읽고 동의한 뒤 홈에서 <b>목소리 녹음</b>을 눌러요. 마이크를 써도 되는지 물으면 허용해 주세요.</p></li>
+ </ol>
+ <p class="note">아이폰용은 이제 막 문을 열었어요. 불편한 점이 있으면 <a class="mail" href="mailto:attastudio.help@gmail.com">attastudio.help@gmail.com</a>으로 알려 주세요.</p>
+ <div class="pager"><a href="#do"><small>이전</small>기능</a><a class="nx" href="#help"><small>다음</small>안 될 때</a></div>
+</div></section>
+
 <section class="v" id="start"><div class="in start">
  <div><h2>처음 쓰기</h2>
- <p class="lead">초대받은 사람만 쓸 수 있는 앱이에요. 만 14세부터 가입할 수 있어요.</p>
+ <p class="lead">초대받은 사람만 쓸 수 있는 앱이에요. 만 14세부터 가입할 수 있어요. 아이폰은 순서가 조금 달라요. <a href="#iphone">아이폰에서 쓰기</a>를 봐 주세요.</p>
  <ol>
 <li><h3>연결 링크를 눌러요</h3><p>초대한 사람에게 받은 링크를 앱을 설치한 휴대폰에서 눌러요. 링크는 <b>10분 안에 한 번만</b> 쓸 수 있어요.</p></li>
 <li><h3>로그인해요</h3><p><b>[구글로 로그인]</b>이나 <b>[카카오로 로그인]</b>을 눌러요. 누가 승인해 주기를 기다리지 않아도 돼요.</p></li>
@@ -220,7 +239,7 @@ footer{border-top:1px solid var(--line);padding:26px 20px;text-align:center;colo
  <details class="fold"><summary>「앱이 설치되지 않았습니다」라고 나와요</summary><div><p>안드로이드 8.0 이상인지, 저장 공간이 남아 있는지 확인해요. 받다가 끊긴 파일일 수도 있으니 파일을 지우고 다시 받아 보세요.</p></div></details>
  <details class="fold"><summary>연결 링크가 안 열려요</summary><div><p>앱을 먼저 설치했는지 확인해요. 10분이 지났거나 이미 쓴 링크라면 초대한 사람에게 새 링크를 부탁해요.</p></div></details>
  <details class="fold"><summary>사용법을 다시 보고 싶어요</summary><div><p>앱 오른쪽 위 <b>물음표</b>를 누르면 보고 있는 화면의 사용법이 나와요.</p></div></details>
- <details class="fold"><summary>아이폰에서도 쓸 수 있나요?</summary><div><p>아직 시험 중이에요. 준비되면 이 페이지에 적을게요.</p></div></details>
+ <details class="fold"><summary>아이폰에서도 쓸 수 있나요?</summary><div><p>네. 사파리로 열어 홈 화면에 추가해요. <a href="#iphone">아이폰에서 쓰기</a>에 순서가 있어요. 새 기능은 저절로 들어와서 업데이트를 누르지 않아도 돼요.</p><p>녹음이 안 되면 아이폰 <b>설정</b>에서 <b>앱 → Safari → 마이크</b>를 확인해요. 알림음은 휴대폰에 바로 넣을 수 없어서, 저장한 뒤 따로 넣어야 해요.</p></div></details>
  <details class="fold"><summary>탈퇴하고 싶어요</summary><div><p>앱의 <b>설정</b>에서 <b>계정</b>을 열고 <b>회원 탈퇴</b>를 눌러요. 무엇이 지워지는지 읽은 뒤 「탈퇴」라고 적고 <b>[모두 지우고 탈퇴하기]</b>를 누르면 돼요.</p><p>지운 목소리와 노래는 되살릴 수 없어요. 남기고 싶은 것은 먼저 휴대폰에 저장해 두세요. 앱을 열 수 없으면 문의 메일로 부탁해도 돼요.</p></div></details>
  <p class="ask">그래도 안 되면 메일을 보내 주세요. 휴대폰 기종과 화면에 나온 글을 함께 적어 주시면 빨리 찾을 수 있어요.<br><a class="mail" href="mailto:attastudio.help@gmail.com">attastudio.help@gmail.com</a></p>
 </div></section>
@@ -229,12 +248,17 @@ footer{border-top:1px solid var(--line);padding:26px 20px;text-align:center;colo
 
 <script>{
 const q=i=>document.getElementById(i);
-if(/iPhone|iPad|iPod/.test(navigator.userAgent))q('ios').hidden=false;
+const U=navigator.userAgent;
+if(/iPhone|iPad|iPod/.test(U)||(/Macintosh/.test(U)&&navigator.maxTouchPoints>1)){      // 아이폰으로 온 사람에게는 아이폰 안내를 먼저
+ document.querySelectorAll('nav a[href="#install"],.go,.menu a[href="#install"]').forEach(a=>a.setAttribute('href','#iphone'));
+ q('get').hidden=q('ver').hidden=q('play').hidden=true;q('toip').classList.remove('alt');
+ if(/KAKAOTALK/i.test(U))q('open').href='kakaotalk://web/openExternal?url='+encodeURIComponent(q('open').href);
+}
 const V=[...document.querySelectorAll('.v')],N=[...document.querySelectorAll('nav a')];
 const go=first=>{
  const t=q(location.hash.slice(1)),v=t?.closest('.v')||V[0],m='#'+(v.dataset.m||v.id);
  V.forEach(x=>x.classList.toggle('on',x===v));
- N.forEach(a=>a.getAttribute('href')===m?a.setAttribute('aria-current',a.hash===location.hash?'page':'true'):a.removeAttribute('aria-current'));
+ N.forEach(a=>[m,m==='#install'&&'#iphone'].includes(a.getAttribute('href'))?a.setAttribute('aria-current',a.hash===location.hash?'page':'true'):a.removeAttribute('aria-current'));
  if(t&&t!==v)t.scrollIntoView();else if(!first||t)scrollTo(0,0);
  if(!first){const h=v.querySelector('h1,h2');h.tabIndex=-1;h.focus({preventScroll:true})}
 };
